@@ -1,4 +1,4 @@
-@import "../../../themes/orbcStyles";
+@use "../../../themes/orbcStyles";
 
 .copy-button {
   display: inline-flex;
@@ -16,19 +16,19 @@
 
   & &__icon {
     font-size: 1.25rem;
-    color: $bc-black;
+    color: orbcStyles.$bc-black;
 
     &--copied {
-      color: $bc-green;
+      color: orbcStyles.$bc-green;
       font-size: 1.25rem;
     }
   }
 }
 
 .MuiTooltip-tooltip.copy-button__tooltip {
-  background-color: $bc-black;
-  color: $bc-white;
-  font-family: $default-font;
+  background-color: orbcStyles.$bc-black;
+  color: orbcStyles.$bc-white;
+  font-family: orbcStyles.$default-font;
   font-size: 1rem;
   padding: 0.5rem 0.75rem;
 }

@@ -1,51 +1,39 @@
-import { useEffect, useRef, useState } from "react";
 import { Tooltip, TooltipProps } from "@mui/material";
 import { CheckCircle, ContentCopy } from "@mui/icons-material";
 
 import "./CopyButton.scss";
+import { getDefaultRequiredVal } from "../../helpers/util";
 
-export interface CopyButtonProps {
+interface CopyButtonProps {
   textToCopy: string;
+  isCopied: boolean;
+  onCopy: () => void;
   tooltipText?: string;
   copiedTooltipText?: string;
   ariaLabel?: string;
   copiedAriaLabel?: string;
   placement?: TooltipProps["placement"];
-  resetDelayMs?: number;
   className?: string;
 }
 
 export const CopyButton = ({
   textToCopy,
+  isCopied,
+  onCopy,
   tooltipText = "Copy",
   copiedTooltipText = "Copied",
   ariaLabel,
   copiedAriaLabel,
   placement = "right",
-  resetDelayMs = 2000,
   className = "",
 }: CopyButtonProps) => {
-  const [isCopied, setIsCopied] = useState(false);
-  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimeoutRef.current) {
-        clearTimeout(copyTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(textToCopy);
-    setIsCopied(true);
-
-    if (copyTimeoutRef.current) {
-      clearTimeout(copyTimeoutRef.current);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      onCopy();
+    } catch (err) {
+      console.error("Failed to copy text to clipboard:", err);
     }
-    copyTimeoutRef.current = setTimeout(() => {
-      setIsCopied(false);
-    }, resetDelayMs);
   };
 
   return (
@@ -56,11 +44,11 @@ export const CopyButton = ({
     >
       <button
         type="button"
-        className={`copy-button ${className}`.trim()}
+        className={`copy-button ${className}`}
         aria-label={
           isCopied
-            ? (copiedAriaLabel ?? copiedTooltipText)
-            : (ariaLabel ?? tooltipText)
+            ? getDefaultRequiredVal(copiedTooltipText, copiedAriaLabel)
+            : getDefaultRequiredVal(tooltipText, ariaLabel)
         }
         onClick={handleCopy}
       >

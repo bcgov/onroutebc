@@ -17,16 +17,20 @@ export const ShoppingCartItem = ({
   cartItemData,
   isSelected,
   isDisabled,
+  isCopied,
   onSelect,
   onDeselect,
   onEditCartItem,
+  onCopy,
 }: {
   cartItemData: SelectableCartItem;
   isSelected: boolean;
   isDisabled?: boolean;
+  isCopied: boolean;
   onSelect: (id: string) => void;
   onDeselect: (id: string) => void;
   onEditCartItem: (id: string) => void;
+  onCopy: (applicationNumber: string) => void;
 }) => {
   const handleToggleItem = (selected: boolean) => {
     if (isDisabled) return;
@@ -75,6 +79,8 @@ export const ShoppingCartItem = ({
             )}
             <CopyButton
               textToCopy={cartItemData.applicationNumber}
+              isCopied={isCopied}
+              onCopy={() => onCopy(cartItemData.applicationNumber)}
               tooltipText="Copy Application #"
               copiedAriaLabel="Application number copied"
               className="shopping-cart-item__copy-btn"
