@@ -11,21 +11,26 @@ import { feeSummaryDisplayText } from "../../../helpers/feeSummary";
 import { PERMIT_APPLICATION_ORIGINS } from "../../../types/PermitApplicationOrigin";
 import { useContext } from "react";
 import OnRouteBCContext from "../../../../../common/authentication/OnRouteBCContext";
+import { CopyButton } from "../../../../../common/components/buttons/CopyButton";
 
 export const ShoppingCartItem = ({
   cartItemData,
   isSelected,
   isDisabled,
+  isCopied,
   onSelect,
   onDeselect,
   onEditCartItem,
+  onCopy,
 }: {
   cartItemData: SelectableCartItem;
   isSelected: boolean;
   isDisabled?: boolean;
+  isCopied: boolean;
   onSelect: (id: string) => void;
   onDeselect: (id: string) => void;
   onEditCartItem: (id: string) => void;
+  onCopy: (applicationNumber: string) => void;
 }) => {
   const handleToggleItem = (selected: boolean) => {
     if (isDisabled) return;
@@ -72,6 +77,14 @@ export const ShoppingCartItem = ({
                 {cartItemData.applicationNumber}
               </CustomActionLink>
             )}
+            <CopyButton
+              textToCopy={cartItemData.applicationNumber}
+              isCopied={isCopied}
+              onCopy={() => onCopy(cartItemData.applicationNumber)}
+              tooltipText="Copy Application #"
+              copiedAriaLabel="Application number copied"
+              className="shopping-cart-item__copy-btn"
+            />
           </div>
           <div className="shopping-cart-item__detail">
             <span className="shopping-cart-item__label shopping-cart-item__label--permit-type">

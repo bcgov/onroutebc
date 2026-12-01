@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Checkbox,
   FormControlLabel,
@@ -32,6 +33,9 @@ export const ShoppingCart = ({
   handleRemoveSelected: () => Promise<void>;
   handleEditCartItem: (id: string) => void;
 }) => {
+  const [copiedApplicationNumber, setCopiedApplicationNumber] =
+    useState<string>("");
+
   const cartItemsTotalCount = cartItemSelection.length;
   const selectedItemsCount = cartItemSelection.filter(
     (cartItem) => cartItem.selected,
@@ -120,8 +124,10 @@ export const ShoppingCart = ({
               cartItemData={cartItem}
               isSelected={cartItem.selected}
               isDisabled={!cartItem.isSelectable}
+              isCopied={copiedApplicationNumber === cartItem.applicationNumber}
               onSelect={handleSelectItem}
               onDeselect={handleDeselectItem}
+              onCopy={setCopiedApplicationNumber}
             />
           ))
         ) : (
