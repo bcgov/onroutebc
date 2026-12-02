@@ -81,15 +81,10 @@ export const vinErrorDisplay = async () => {
 export const replaceValueForInput = async (
   user: UserEvent,
   input: HTMLElement,
-  offset: number,
   newVal: string,
 ) => {
-  await user.click(input);
-  await user.pointer([
-    { target: input, offset: 0, keys: "[MouseLeft>]" },
-    { offset },
-  ]);
-  await user.paste(newVal);
+  await user.clear(input);
+  await user.type(input, newVal);
 };
 
 export const submitErrorsDisplay = async () => {
@@ -135,29 +130,25 @@ export const submitVehicleForm = async (
   const country = await countrySelect();
   const province = await provinceSelect();
 
-  await replaceValueForInput(user, unitNumber, 0, details.newUnitNumber);
-  await replaceValueForInput(user, make, 0, details.newMake);
-  await replaceValueForInput(user, year, 0, `${details.newYear}`);
-  await replaceValueForInput(user, vin, 0, details.newVin);
-  await replaceValueForInput(user, plate, 0, details.newPlate);
+  await replaceValueForInput(user, unitNumber, details.newUnitNumber);
+  await replaceValueForInput(user, make, details.newMake);
+  await replaceValueForInput(user, year, `${details.newYear}`);
+  await replaceValueForInput(user, vin, details.newVin);
+  await replaceValueForInput(user, plate, details.newPlate);
 
   if (vehicleType === VEHICLE_TYPES.POWER_UNIT) {
     const powerUnitDetails = details as PowerUnitDetail;
     const licensedGvw = await licensedGvwInput();
     const steerAxleTireSize = await steerAxleTireSizeInput();
     const subtype = await powerUnitTypeCodeSelect();
-    await replaceValueForInput(
-      user,
-      licensedGvw,
-      1,
-      `${powerUnitDetails.newGvw}`,
-    );
+    await replaceValueForInput(user, licensedGvw, `${powerUnitDetails.newGvw}`);
+
     await replaceValueForInput(
       user,
       steerAxleTireSize,
-      0,
       powerUnitDetails.newTireSize,
     );
+
     await chooseOption(user, subtype, details.newSubtype);
   } else {
     const subtype = await trailerTypeCodeSelect();

@@ -52,7 +52,7 @@ export const assertSuccessfulSubmit = async (
 
   expect(unitNumber).toHaveValue(vehicleDetails.newUnitNumber);
   expect(make).toHaveValue(vehicleDetails.newMake);
-  expect(year).toHaveValue(vehicleDetails.newYear);
+  expect(year).toHaveValue(`${vehicleDetails.newYear}`);
   expect(vin).toHaveValue(vehicleDetails.newVin);
   expect(plate).toHaveValue(vehicleDetails.newPlate);
   expect(country).toHaveTextContent(vehicleDetails.newCountry);
@@ -64,7 +64,7 @@ export const assertSuccessfulSubmit = async (
     const steerAxleTireSize = await steerAxleTireSizeInput();
     const subtype = await powerUnitTypeCodeSelect();
     expect(subtype).toHaveTextContent(vehicleDetails.newSubtype);
-    expect(licensedGvw).toHaveValue(powerUnitDetails.newGvw);
+    expect(licensedGvw).toHaveValue(`${powerUnitDetails.newGvw}`);
     expect(steerAxleTireSize).toHaveValue(powerUnitDetails.newTireSize);
   } else {
     const subtype = await trailerTypeCodeSelect();

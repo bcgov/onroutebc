@@ -110,7 +110,7 @@ describe("Power Unit Form: Test VIN field validation", () => {
 
     // Act
     const newVin = "12345";
-    await replaceValueForInput(user, vinTextField, 0, newVin);
+    await replaceValueForInput(user, vinTextField, newVin);
     expect(vinTextField).toHaveValue(newVin);
     await clickSubmit(user);
 
@@ -125,7 +125,7 @@ describe("Power Unit Form: Test VIN field validation", () => {
 
     // Act
     const newVin = "123456";
-    await replaceValueForInput(user, vinTextField, 0, newVin);
+    await replaceValueForInput(user, vinTextField, newVin);
     expect(vinTextField).toHaveValue(newVin);
     await clickSubmit(user);
 
