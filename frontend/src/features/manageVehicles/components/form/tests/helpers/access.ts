@@ -23,7 +23,7 @@ export const makeInput = async () => {
 };
 
 export const yearInput = async () => {
-  return await screen.findByRole("spinbutton", {
+  return await screen.findByRole("textbox", {
     name: /year/i,
   });
 };
@@ -63,7 +63,7 @@ export const emptyTrailerWidthInput = async () => {
 };
 
 export const licensedGvwInput = async () => {
-  return await screen.findByRole("spinbutton", {
+  return await screen.findByRole("textbox", {
     name: /licensedGvw/i,
   });
 };

@@ -12,7 +12,6 @@ import {
   countrySelect,
   emptyTrailerWidthInput,
   makeInput,
-  numericInputs,
   plateInput,
   provinceSelect,
   selectOptions,
@@ -84,10 +83,7 @@ describe("All Trailer Form Fields", () => {
     expect(buttons).toHaveLength(2);
     // Check for number of input fields
     const inputFields = await textInputs();
-    expect(inputFields).toHaveLength(5);
-    // Check for number of inputs with type="number" (ie. role of "spinbutton")
-    const numberFields = await numericInputs();
-    expect(numberFields).toHaveLength(1);
+    expect(inputFields).toHaveLength(6);
   });
 });
 

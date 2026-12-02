@@ -13,7 +13,6 @@ import {
   countrySelect,
   licensedGvwInput,
   makeInput,
-  numericInputs,
   plateInput,
   powerUnitTypeCodeSelect,
   provinceSelect,
@@ -88,10 +87,7 @@ describe("All Power Unit Form Fields", () => {
     expect(buttons).toHaveLength(2);
     // Check for number of input fields
     const inputFields = await textInputs();
-    expect(inputFields).toHaveLength(5);
-    // Check for number of inputs with type="number" (ie. role of "spinbutton")
-    const numberFields = await numericInputs();
-    expect(numberFields).toHaveLength(2);
+    expect(inputFields).toHaveLength(7);
   });
 });
 
