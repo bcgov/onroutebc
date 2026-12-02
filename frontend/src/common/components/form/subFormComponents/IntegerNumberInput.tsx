@@ -5,7 +5,8 @@ import "./IntegerNumberInput.scss";
 import { ORBC_FormTypes } from "../../../types/common";
 import { CustomOutlinedInputProps } from "./CustomOutlinedInput";
 
-interface IntegerNumberInputProps<T extends ORBC_FormTypes> extends CustomOutlinedInputProps<T> {
+interface IntegerNumberInputProps<T extends ORBC_FormTypes>
+  extends CustomOutlinedInputProps<T> {
   additionalOptions?: {
     isPhoneExtension?: boolean;
   };
@@ -38,7 +39,9 @@ export const IntegerNumberInput = <T extends ORBC_FormTypes>(
     ${props.invalid ? "integer-number-input--invalid" : ""}
   `;
 
-  const autoCompleteOption = props.additionalOptions?.isPhoneExtension ? "tel-extension" : undefined;
+  const autoCompleteOption = props.additionalOptions?.isPhoneExtension
+    ? "tel-extension"
+    : undefined;
 
   return (
     <OutlinedInput
