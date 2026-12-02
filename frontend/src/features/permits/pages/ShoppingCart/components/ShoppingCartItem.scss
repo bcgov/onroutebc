@@ -6,12 +6,11 @@
   width: 100%;
   padding: 1.5rem 0;
   border-bottom: 1px solid $bc-border-grey;
-  
+
   &__details {
     display: inline-flex;
     flex-wrap: wrap;
     gap: 2rem;
-
   }
 
   &__column {
@@ -58,11 +57,16 @@
   & &__checkbox {
     padding: 0;
   }
+
+  &__copy-btn {
+    margin-left: 0.5rem;
+  }
 }
 
-@media (width<420px) {
+@media (width < 420px) {
   .shopping-cart-item {
     gap: 0.5rem;
+
     &__info {
       &#{&}--application-number {
         font-size: 1rem;
