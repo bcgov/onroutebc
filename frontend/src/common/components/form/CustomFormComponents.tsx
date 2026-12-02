@@ -13,13 +13,13 @@ import { CustomOutlinedInput } from "./subFormComponents/CustomOutlinedInput";
 import { CustomSelect } from "./subFormComponents/CustomSelect";
 import { PhoneNumberInput } from "./subFormComponents/PhoneNumberInput";
 import { CustomTextArea } from "./subFormComponents/CustomTextArea";
-import { PhoneExtInput } from "./subFormComponents/PhoneExtInput";
+import { IntegerNumberInput } from "./subFormComponents/IntegerNumberInput";
 
 /**
  * Properties of onRouteBC custom form components
  */
 export interface CustomFormComponentProps<T extends FieldValues> {
-  type: "input" | "select" | "phone" | "textarea" | "ext";
+  type: "input" | "select" | "phone" | "textarea" | "integer";
   feature: ORBCFormFeatureType;
   options: CustomFormOptionsProps<T>;
   menuOptions?: JSX.Element[];
@@ -28,6 +28,9 @@ export interface CustomFormComponentProps<T extends FieldValues> {
   readOnly?: boolean;
   onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
   onWheel?: (event: React.WheelEvent<HTMLInputElement>) => void;
+  additionalOptions?: {
+    isPhoneExtension?: boolean;
+  };
 }
 
 /**
@@ -99,6 +102,7 @@ export const CustomFormComponent = <T extends ORBC_FormTypes>({
   readOnly,
   onFocus,
   onWheel,
+  additionalOptions,
 }: CustomFormComponentProps<T>): JSX.Element => {
   const {
     control,
@@ -155,9 +159,9 @@ export const CustomFormComponent = <T extends ORBC_FormTypes>({
             readOnly={readOnly}
           />
         );
-      case "ext":
+      case "integer":
         return (
-          <PhoneExtInput
+          <IntegerNumberInput
             feature={feature}
             name={name}
             rules={rules}
@@ -166,6 +170,7 @@ export const CustomFormComponent = <T extends ORBC_FormTypes>({
             inputType={inputType}
             disabled={disabled}
             readOnly={readOnly}
+            additionalOptions={additionalOptions}
           />
         );
       default:

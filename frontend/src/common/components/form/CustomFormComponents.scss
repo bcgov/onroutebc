@@ -1,4 +1,4 @@
-@import "../../../themes/orbcStyles";
+@use "../../../themes/orbcStyles";
 
 .custom-form-control {
   .custom-form-components & {
@@ -6,12 +6,12 @@
   }
 
   & &__label {
-    color: $bc-black;
+    color: orbcStyles.$bc-black;
     font-weight: bold;
     margin-bottom: 0.5rem;
 
     .custom-form-components &--error {
-      color: $bc-black;
+      color: orbcStyles.$bc-black;
     }
   }  
 }
@@ -22,8 +22,8 @@
       #{$component} {
         &__input-container {
           z-index: 1;
-          color: $bc-black;
-          -webkit-text-fill-color: $bc-black;
+          color: orbcStyles.$bc-black;
+          -webkit-text-fill-color: orbcStyles.$bc-black;
         }
       }
   
@@ -32,14 +32,14 @@
       }
   
       fieldset {
-        background-color: $bc-background-light-grey;
-        border: 2px solid $bc-text-box-border-grey;
+        background-color: orbcStyles.$bc-background-light-grey;
+        border: 2px solid orbcStyles.$bc-text-box-border-grey;
       }
     }
 
     &#{&}.Mui-focused, &#{&} .Mui-focused {
       fieldset {
-        border: 2px solid $focus-blue;
+        border: 2px solid orbcStyles.$focus-blue;
       }
     }
 
@@ -48,12 +48,12 @@
     &#{&}--invalid,
     .Mui-error {
       fieldset {
-        border: 2px solid $bc-red;
+        border: 2px solid orbcStyles.$bc-red;
       }
     }
 
     fieldset {
-      border: 2px solid $bc-text-box-border-grey;   
+      border: 2px solid orbcStyles.$bc-text-box-border-grey;   
     }
   }
 }

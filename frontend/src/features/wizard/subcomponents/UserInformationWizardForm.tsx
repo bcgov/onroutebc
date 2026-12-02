@@ -101,7 +101,7 @@ export const UserInformationWizardForm = memo(() => {
         />
 
         <CustomFormComponent
-          type="ext"
+          type="integer"
           feature={FEATURE}
           options={{
             name: "adminUser.phone1Extension",
@@ -114,6 +114,9 @@ export const UserInformationWizardForm = memo(() => {
             label: "Ext",
           }}
           className="user-info-wizard-form__input user-info-wizard-form__input--right"
+          additionalOptions={{
+            isPhoneExtension: true,
+          }}
         />
       </div>
 
@@ -136,7 +139,7 @@ export const UserInformationWizardForm = memo(() => {
         />
 
         <CustomFormComponent
-          type="ext"
+          type="integer"
           feature={FEATURE}
           options={{
             name: "adminUser.phone2Extension",
@@ -149,6 +152,9 @@ export const UserInformationWizardForm = memo(() => {
             label: "Ext",
           }}
           className="user-info-wizard-form__input user-info-wizard-form__input--right"
+          additionalOptions={{
+            isPhoneExtension: true,
+          }}
         />
       </div>
 

@@ -72,7 +72,7 @@ export const ContactDetails = ({
 
           <CustomFormComponent
             className="side-by-side-inputs__right-input"
-            type="ext"
+            type="integer"
             feature={feature}
             options={{
               name: "permitData.contactDetails.phone1Extension",
@@ -83,6 +83,9 @@ export const ContactDetails = ({
                 },
               },
               label: "Ext",
+            }}
+            additionalOptions={{
+              isPhoneExtension: true,
             }}
           />
         </div>
@@ -107,7 +110,7 @@ export const ContactDetails = ({
 
           <CustomFormComponent
             className="side-by-side-inputs__right-input"
-            type="ext"
+            type="integer"
             feature={feature}
             options={{
               name: "permitData.contactDetails.phone2Extension",
@@ -118,6 +121,9 @@ export const ContactDetails = ({
                 },
               },
               label: "Ext",
+            }}
+            additionalOptions={{
+              isPhoneExtension: true,
             }}
           />
         </div>
