@@ -47,7 +47,10 @@ export const IntegerNumberInput = <T extends ORBC_FormTypes>(
     <OutlinedInput
       className={className}
       aria-labelledby={`${props.feature}-${props.name}-label`}
-      inputProps={props.inputProps}
+      inputProps={{
+        ...props.inputProps,
+        "data-testid": `input-${props.name}`,
+      }}
       {...register(props.name, props.rules)}
       onChange={handleChange}
       autoComplete={autoCompleteOption}

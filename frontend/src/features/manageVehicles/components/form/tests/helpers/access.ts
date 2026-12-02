@@ -11,33 +11,23 @@ export const clickSubmit = async (user: UserEvent) => {
 };
 
 export const unitNumberInput = async () => {
-  return await screen.findByRole("textbox", {
-    name: /unitNumber/i,
-  });
+  return await screen.findByTestId("input-unitNumber");
 };
 
 export const makeInput = async () => {
-  return await screen.findByRole("textbox", {
-    name: /make/i,
-  });
+  return await screen.findByTestId("input-make");
 };
 
 export const yearInput = async () => {
-  return await screen.findByRole("textbox", {
-    name: /year/i,
-  });
+  return await screen.findByTestId("input-year");
 };
 
 export const vinInput = async () => {
-  return await screen.findByRole("textbox", {
-    name: /vin/i,
-  });
+  return await screen.findByTestId("input-vin");
 };
 
 export const plateInput = async () => {
-  return await screen.findByRole("textbox", {
-    name: /plate/i,
-  });
+  return await screen.findByTestId("input-plate");
 };
 
 export const trailerTypeCodeSelect = async () => {
@@ -57,21 +47,15 @@ export const provinceSelect = async () => {
 };
 
 export const emptyTrailerWidthInput = async () => {
-  return await screen.findByRole("textbox", {
-    name: /emptyTrailerWidth/i,
-  });
+  return await screen.findByTestId("input-emptyTrailerWidth");
 };
 
 export const licensedGvwInput = async () => {
-  return await screen.findByRole("textbox", {
-    name: /licensedGvw/i,
-  });
+  return await screen.findByTestId("input-licensedGvw");
 };
 
 export const steerAxleTireSizeInput = async () => {
-  return await screen.findByRole("textbox", {
-    name: /steerAxleTireSize/i,
-  });
+  return await screen.findByTestId("input-steerAxleTireSize");
 };
 
 export const selectOptions = async () => {
