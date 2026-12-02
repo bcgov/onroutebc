@@ -27,8 +27,6 @@ import {
   ORBCFormFeatureType,
 } from "../../../../../../../common/types/common";
 
-import { disableMouseWheelInputOnNumberField } from "../../../../../../../common/helpers/disableMouseWheelInputOnNumberField";
-
 import {
   gvwLimit,
   isPermitVehicleWithinGvwLimit,
@@ -63,6 +61,7 @@ import {
   provinceVehicleDoesNotRequirePermit,
   requiredMessage,
 } from "../../../../../../../common/helpers/validationMessages";
+
 import { DEFAULT_EMPTY_SELECT_VALUE } from "../../../../../../../common/constants/constants";
 
 export const VehicleDetails = ({
@@ -332,9 +331,8 @@ export const VehicleDetails = ({
 
         <CustomFormComponent
           className="vehicle-details__input"
-          type="input"
+          type="integer"
           feature={feature}
-          onFocus={disableMouseWheelInputOnNumberField}
           options={{
             name: "permitData.vehicleDetails.year",
             rules: {
@@ -345,7 +343,6 @@ export const VehicleDetails = ({
                 lessThan1950: (v) => parseInt(v) > 1950 || invalidYearMin(1950),
               },
             },
-            inputType: "number",
             label: "Year",
           }}
           readOnly={isSelectedLOAVehicle}
@@ -456,7 +453,7 @@ export const VehicleDetails = ({
         {showGVW ? (
           <CustomFormComponent
             className="vehicle-details__input"
-            type="input"
+            type="integer"
             feature={feature}
             options={{
               name: "permitData.vehicleDetails.licensedGVW",
@@ -481,7 +478,6 @@ export const VehicleDetails = ({
                   },
                 },
               },
-              inputType: "number",
               label: "Licensed GVW (kg)",
             }}
             readOnly={isSelectedLOAVehicle}

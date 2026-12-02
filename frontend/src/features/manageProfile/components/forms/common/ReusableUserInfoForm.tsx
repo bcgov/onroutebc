@@ -102,7 +102,7 @@ export const ReusableUserInfoForm = ({
         />
 
         <CustomFormComponent
-          type="ext"
+          type="integer"
           feature={FEATURE}
           options={{
             name: "phone1Extension",
@@ -115,6 +115,9 @@ export const ReusableUserInfoForm = ({
             label: "Ext",
           }}
           className="my-info-form__input my-info-form__input--right"
+          additionalOptions={{
+            isPhoneExtension: true,
+          }}
         />
       </div>
 
@@ -138,7 +141,7 @@ export const ReusableUserInfoForm = ({
         />
 
         <CustomFormComponent
-          type="ext"
+          type="integer"
           feature={FEATURE}
           options={{
             name: "phone2Extension",
@@ -151,6 +154,9 @@ export const ReusableUserInfoForm = ({
             label: "Ext",
           }}
           className="my-info-form__input my-info-form__input--right"
+          additionalOptions={{
+            isPhoneExtension: true,
+          }}
         />
       </div>
 

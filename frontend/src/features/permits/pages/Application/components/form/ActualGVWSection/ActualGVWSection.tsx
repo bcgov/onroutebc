@@ -35,11 +35,10 @@ export const ActualGVW = ({
       <div className="actual-gvw-section__body">
         <CustomFormComponent
           className="actual-gvw-section__input"
-          type="input"
+          type="integer"
           feature={feature}
           options={{
             name: "permitData.vehicleConfiguration.actualGVW",
-            inputType: "number",
             label: "Actual GVW (kg)",
             rules: {
               required: {

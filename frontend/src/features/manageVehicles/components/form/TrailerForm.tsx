@@ -12,7 +12,6 @@ import { VEHICLES_ROUTES } from "../../../../routes/constants";
 import { now } from "../../../../common/helpers/formatDate";
 import { getDefaultRequiredVal } from "../../../../common/helpers/util";
 import { convertToNumberIfValid } from "../../../../common/helpers/numeric/convertToNumberIfValid";
-import { disableMouseWheelInputOnNumberField } from "../../../../common/helpers/disableMouseWheelInputOnNumberField";
 import { sortVehicleSubtypes } from "../../../permits/helpers/vehicles/subtypes/sortVehicleSubtypes";
 
 import {
@@ -169,9 +168,8 @@ export const TrailerForm = ({
           />
 
           <CustomFormComponent
-            type="input"
+            type="integer"
             feature={FEATURE}
-            onFocus={disableMouseWheelInputOnNumberField}
             options={{
               name: "year",
               rules: {
@@ -186,7 +184,6 @@ export const TrailerForm = ({
                 },
                 maxLength: 4,
               },
-              inputType: "number",
               label: "Year",
             }}
             className="trailer-form__field"

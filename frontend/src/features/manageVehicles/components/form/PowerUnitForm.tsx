@@ -12,7 +12,6 @@ import { VEHICLES_ROUTES } from "../../../../routes/constants";
 import { now } from "../../../../common/helpers/formatDate";
 import { getDefaultRequiredVal } from "../../../../common/helpers/util";
 import { convertToNumberIfValid } from "../../../../common/helpers/numeric/convertToNumberIfValid";
-import { disableMouseWheelInputOnNumberField } from "../../../../common/helpers/disableMouseWheelInputOnNumberField";
 import { sortVehicleSubtypes } from "../../../permits/helpers/vehicles/subtypes/sortVehicleSubtypes";
 
 import {
@@ -179,9 +178,8 @@ export const PowerUnitForm = ({
           />
 
           <CustomFormComponent
-            type="input"
+            type="integer"
             feature={FEATURE}
-            onFocus={disableMouseWheelInputOnNumberField}
             options={{
               name: "year",
               rules: {
@@ -193,7 +191,6 @@ export const PowerUnitForm = ({
                     parseInt(v) > 1950 || invalidYearMin(1950),
                 },
               },
-              inputType: "number",
               label: "Year",
             }}
             className="power-unit-form__field"
@@ -260,7 +257,7 @@ export const PowerUnitForm = ({
           />
 
           <CustomFormComponent
-            type="input"
+            type="integer"
             feature={FEATURE}
             options={{
               name: "licensedGvw",
@@ -274,7 +271,6 @@ export const PowerUnitForm = ({
                     licensedGVWExceeded(GVW_LIMIT, true),
                 },
               },
-              inputType: "number",
               label: "Licensed GVW",
             }}
             className="power-unit-form__field"
