@@ -54,7 +54,7 @@ export const CompanyContactDetailsForm = ({
       />
 
       <CustomFormComponent
-        type="ext"
+        type="integer"
         feature={feature}
         options={{
           name: "extension",
@@ -67,6 +67,9 @@ export const CompanyContactDetailsForm = ({
           label: "Ext",
         }}
         className="company-contact-details-form__input company-contact-details-form__input--right"
+        additionalOptions={{
+          isPhoneExtension: true,
+        }}
       />
     </div>
   </div>

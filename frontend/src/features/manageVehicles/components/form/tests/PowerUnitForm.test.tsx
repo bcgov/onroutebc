@@ -13,7 +13,6 @@ import {
   countrySelect,
   licensedGvwInput,
   makeInput,
-  numericInputs,
   plateInput,
   powerUnitTypeCodeSelect,
   provinceSelect,
@@ -88,10 +87,7 @@ describe("All Power Unit Form Fields", () => {
     expect(buttons).toHaveLength(2);
     // Check for number of input fields
     const inputFields = await textInputs();
-    expect(inputFields).toHaveLength(5);
-    // Check for number of inputs with type="number" (ie. role of "spinbutton")
-    const numberFields = await numericInputs();
-    expect(numberFields).toHaveLength(2);
+    expect(inputFields).toHaveLength(7);
   });
 });
 
@@ -114,7 +110,7 @@ describe("Power Unit Form: Test VIN field validation", () => {
 
     // Act
     const newVin = "12345";
-    await replaceValueForInput(user, vinTextField, 0, newVin);
+    await replaceValueForInput(user, vinTextField, newVin);
     expect(vinTextField).toHaveValue(newVin);
     await clickSubmit(user);
 
@@ -129,7 +125,7 @@ describe("Power Unit Form: Test VIN field validation", () => {
 
     // Act
     const newVin = "123456";
-    await replaceValueForInput(user, vinTextField, 0, newVin);
+    await replaceValueForInput(user, vinTextField, newVin);
     expect(vinTextField).toHaveValue(newVin);
     await clickSubmit(user);
 

@@ -119,7 +119,7 @@ export const CompanyPrimaryContactForm = ({
         />
 
         <CustomFormComponent
-          type="ext"
+          type="integer"
           feature={feature}
           options={{
             name: "primaryContact.phone1Extension",
@@ -132,6 +132,9 @@ export const CompanyPrimaryContactForm = ({
             label: "Ext",
           }}
           className="company-primary-contact-form__input company-primary-contact-form__input--right"
+          additionalOptions={{
+            isPhoneExtension: true,
+          }}
         />
       </div>
 
@@ -154,7 +157,7 @@ export const CompanyPrimaryContactForm = ({
         />
 
         <CustomFormComponent
-          type="ext"
+          type="integer"
           feature={feature}
           options={{
             name: "primaryContact.phone2Extension",
@@ -167,6 +170,9 @@ export const CompanyPrimaryContactForm = ({
             label: "Ext",
           }}
           className="company-primary-contact-form__input company-primary-contact-form__input--right"
+          additionalOptions={{
+            isPhoneExtension: true,
+          }}
         />
       </div>
       {feature === ORBC_FORM_FEATURES.COMPANY_PROFILE && (

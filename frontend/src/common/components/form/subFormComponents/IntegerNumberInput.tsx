@@ -1,15 +1,22 @@
 import { OutlinedInput } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 
-import "./PhoneExtInput.scss";
+import "./IntegerNumberInput.scss";
 import { ORBC_FormTypes } from "../../../types/common";
 import { CustomOutlinedInputProps } from "./CustomOutlinedInput";
 
+interface IntegerNumberInputProps<T extends ORBC_FormTypes>
+  extends CustomOutlinedInputProps<T> {
+  additionalOptions?: {
+    isPhoneExtension?: boolean;
+  };
+}
+
 /**
- * Input component used for phone number extensions.
+ * Input component used for integer numbers (eg. phone number extensions, year, licensed GVW).
  */
-export const PhoneExtInput = <T extends ORBC_FormTypes>(
-  props: CustomOutlinedInputProps<T>,
+export const IntegerNumberInput = <T extends ORBC_FormTypes>(
+  props: IntegerNumberInputProps<T>,
 ): JSX.Element => {
   const { register, setValue } = useFormContext();
 
@@ -28,18 +35,25 @@ export const PhoneExtInput = <T extends ORBC_FormTypes>(
   };
 
   const className = `
-    phone-ext-input ${props.disabled ? "phone-ext-input--disabled" : ""} 
-    ${props.invalid ? "phone-ext-input--invalid" : ""}
+    integer-number-input ${props.disabled ? "integer-number-input--disabled" : ""} 
+    ${props.invalid ? "integer-number-input--invalid" : ""}
   `;
+
+  const autoCompleteOption = props.additionalOptions?.isPhoneExtension
+    ? "tel-extension"
+    : undefined;
 
   return (
     <OutlinedInput
       className={className}
       aria-labelledby={`${props.feature}-${props.name}-label`}
-      inputProps={props.inputProps}
+      inputProps={{
+        ...props.inputProps,
+        "data-testid": `input-${props.name}`,
+      }}
       {...register(props.name, props.rules)}
       onChange={handleChange}
-      autoComplete="tel-extension"
+      autoComplete={autoCompleteOption}
     />
   );
 };

@@ -9,10 +9,8 @@ import { CountryAndProvince } from "../../../../common/components/form/CountryAn
 import { CustomFormComponent } from "../../../../common/components/form/CustomFormComponents";
 import { SnackBarContext } from "../../../../App";
 import { VEHICLES_ROUTES } from "../../../../routes/constants";
-import { now } from "../../../../common/helpers/formatDate";
 import { getDefaultRequiredVal } from "../../../../common/helpers/util";
 import { convertToNumberIfValid } from "../../../../common/helpers/numeric/convertToNumberIfValid";
-import { disableMouseWheelInputOnNumberField } from "../../../../common/helpers/disableMouseWheelInputOnNumberField";
 import { sortVehicleSubtypes } from "../../../permits/helpers/vehicles/subtypes/sortVehicleSubtypes";
 
 import {
@@ -43,8 +41,6 @@ export const PowerUnitForm = ({
   powerUnit?: PowerUnit;
 }) => {
   const isEditMode = Boolean(powerUnit?.powerUnitId);
-  const getDefaultYear = () => now().year();
-  const defaultYear = getDefaultYear();
 
   // If data was passed to this component, then use that data, otherwise set fields to empty
   const powerUnitDefaultValues = {
@@ -60,7 +56,7 @@ export const PowerUnitForm = ({
       null,
     ),
     vin: getDefaultRequiredVal("", powerUnit?.vin),
-    year: convertToNumberIfValid(powerUnit?.year, defaultYear),
+    year: convertToNumberIfValid(powerUnit?.year, null),
   };
 
   const formMethods = useForm<PowerUnit>({
@@ -94,7 +90,7 @@ export const PowerUnitForm = ({
         powerUnit: {
           ...powerUnitToBeUpdated,
           // need to explicitly convert form values to number here (since we can't use valueAsNumber prop)
-          year: convertToNumberIfValid(data.year, defaultYear),
+          year: convertToNumberIfValid(data.year, null),
           licensedGvw: convertToNumberIfValid(data.licensedGvw, null),
           steerAxleTireSize: convertToNumberIfValid(
             data.steerAxleTireSize,
@@ -119,8 +115,7 @@ export const PowerUnitForm = ({
         companyId,
         powerUnit: {
           ...powerUnitToBeAdded,
-          // need to explicitly convert form values to number here (since we can't use valueAsNumber prop)
-          year: convertToNumberIfValid(data.year, defaultYear),
+          year: convertToNumberIfValid(data.year, null),
           licensedGvw: convertToNumberIfValid(data.licensedGvw, null),
           steerAxleTireSize: convertToNumberIfValid(
             data.steerAxleTireSize,
@@ -179,9 +174,8 @@ export const PowerUnitForm = ({
           />
 
           <CustomFormComponent
-            type="input"
+            type="integer"
             feature={FEATURE}
-            onFocus={disableMouseWheelInputOnNumberField}
             options={{
               name: "year",
               rules: {
@@ -193,7 +187,6 @@ export const PowerUnitForm = ({
                     parseInt(v) > 1950 || invalidYearMin(1950),
                 },
               },
-              inputType: "number",
               label: "Year",
             }}
             className="power-unit-form__field"
@@ -260,7 +253,7 @@ export const PowerUnitForm = ({
           />
 
           <CustomFormComponent
-            type="input"
+            type="integer"
             feature={FEATURE}
             options={{
               name: "licensedGvw",
@@ -274,7 +267,6 @@ export const PowerUnitForm = ({
                     licensedGVWExceeded(GVW_LIMIT, true),
                 },
               },
-              inputType: "number",
               label: "Licensed GVW",
             }}
             className="power-unit-form__field"
