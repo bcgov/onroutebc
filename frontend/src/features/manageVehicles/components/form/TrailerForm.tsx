@@ -39,8 +39,6 @@ export const TrailerForm = ({
   trailer?: Trailer;
 }) => {
   const isEditMode = Boolean(trailer?.trailerId);
-  const getDefaultYear = () => now().year();
-  const defaultYear = getDefaultYear();
 
   // If data was passed to this component, then use that data, otherwise set fields to empty
   const trailerDefaultValues = {
@@ -51,7 +49,7 @@ export const TrailerForm = ({
     plate: getDefaultRequiredVal("", trailer?.plate),
     trailerTypeCode: getDefaultRequiredVal("", trailer?.trailerTypeCode),
     vin: getDefaultRequiredVal("", trailer?.vin),
-    year: convertToNumberIfValid(trailer?.year, defaultYear),
+    year: convertToNumberIfValid(trailer?.year, null),
     emptyTrailerWidth: convertToNumberIfValid(trailer?.emptyTrailerWidth, null),
   };
 
@@ -84,8 +82,7 @@ export const TrailerForm = ({
         trailerId: (trailer as Trailer).trailerId as string,
         trailer: {
           ...trailerToBeUpdated,
-          // need to explicitly convert form values to number here (since we can't use valueAsNumber prop)
-          year: convertToNumberIfValid(data.year, defaultYear),
+          year: convertToNumberIfValid(data.year, null),
           emptyTrailerWidth: convertToNumberIfValid(
             data.emptyTrailerWidth,
             null,
@@ -107,8 +104,7 @@ export const TrailerForm = ({
         companyId,
         trailer: {
           ...trailerToBeAdded,
-          // need to explicitly convert form values to number here (since we can't use valueAsNumber prop)
-          year: convertToNumberIfValid(data.year, defaultYear),
+          year: convertToNumberIfValid(data.year, null),
           emptyTrailerWidth: convertToNumberIfValid(
             data.emptyTrailerWidth,
             null,
