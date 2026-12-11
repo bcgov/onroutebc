@@ -3,6 +3,8 @@ import { PermitHistoryDto } from '@modules/permit-application-payment/permit/dto
 import { NotAcceptableException } from '@nestjs/common';
 import dayjs from 'dayjs';
 import { ValidationResult } from 'onroute-policy-engine';
+import { Nullable } from '@common/types/common';
+import { PaymentMethodType } from '@common/enum/payment-method-type.enum';
 
 export const leapYear = (
   duration: number,
@@ -16,17 +18,41 @@ export const leapYear = (
   return duration === 366 && isOneYear;
 };
 
+/**
+ * Determines whether or not transaction is valid based on payment method and if it's approved.
+ * @param paymentMethod Payment method used
+ * @param transactionApproved Approval status of the transaction
+ * @returns Whether or not the transaction is valid
+ */
+export const isValidTransaction = (
+  paymentMethod: PaymentMethodType,
+  transactionApproved?: Nullable<number>,
+) => {
+  return (
+    paymentMethod !== PaymentMethodType.WEB ||
+    (Boolean(transactionApproved) && transactionApproved > 0)
+  );
+};
+
 export const calculatePermitAmount = (
   permitPaymentHistory: PermitHistoryDto[],
 ): number => {
+  const validPermitTransactionHistory = permitPaymentHistory.filter(
+    (transaction) =>
+      isValidTransaction(
+        transaction.paymentMethodTypeCode,
+        transaction.pgApproved,
+      ),
+  );
+
   let amount = 0;
-  for (const payment of permitPaymentHistory) {
-    switch (payment.transactionTypeId) {
+  for (const transaction of validPermitTransactionHistory) {
+    switch (transaction.transactionTypeId) {
       case TransactionType.REFUND:
-        amount -= payment.transactionAmount;
+        amount -= transaction.transactionAmount;
         break;
       case TransactionType.PURCHASE:
-        amount += payment.transactionAmount;
+        amount += transaction.transactionAmount;
         break;
       case TransactionType.VOID_PURHCASE:
       case TransactionType.VOID_REFUND:
