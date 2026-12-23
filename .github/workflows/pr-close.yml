@@ -13,6 +13,8 @@ jobs:
 
   cleanup-gold:
     name: Cleanup OpenShift and/or Promote Images
+    permissions:
+      packages: write
     uses: bcgov/quickstart-openshift-helpers/.github/workflows/.pr-close.yml@v1.0.0 # v1.0.0
     secrets:
       oc_namespace: ${{ secrets.OC_NAMESPACE }}
@@ -25,6 +27,8 @@ jobs:
   
   cleanup-golddr:
     name: Cleanup OpenShift and/or Promote Images
+    permissions:
+      packages: write
     uses: bcgov/quickstart-openshift-helpers/.github/workflows/.pr-close.yml@v1.0.0 # v1.0.0
     secrets:
       oc_namespace: ${{ secrets.OC_NAMESPACE }}
